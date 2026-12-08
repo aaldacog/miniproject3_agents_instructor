@@ -146,7 +146,7 @@ def load_json(url):
 
 @app.post("/plan")
 async def plan():
-    for variable in ("OPENAI_API_KEY", "CALENDARS_URL", "ROOMS_URL"):
+    for variable in ("GEMINI_API_KEY", "CALENDARS_URL", "ROOMS_URL"):
         if not os.getenv(variable):
             raise HTTPException(503, f"Set {variable} in backend/.env.")
 
@@ -189,7 +189,6 @@ async def plan():
         return [room for room in (rooms or []) if room["quiet"] and room["seats"] >= len(GROUP)]
 
     try:
-        from openai import AsyncOpenAI
 
         calendars = await asyncio.to_thread(load_json, CALENDARS_URL)
 
